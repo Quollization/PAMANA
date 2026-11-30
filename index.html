@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pamana | Traditional &amp; Real Swords</title>
+  <meta name="description" content="Real traditional swords and functional blade reproductions inspired by Filipino and world cultures.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Pamana.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --gold: #d4af37;
+      --gold-light: #f0d675;
+      --dark: #11110f;
+      --panel: #1b1b18;
+      --muted: #aaa79d;
+    }
+    html, body { background: var(--dark) !important; color: #f2f0e9 !important; }
+    body { --accent: var(--gold); }
+    .announcement, .trust, .collection, .faq, .newsletter { background-color: #151512 !important; color: #f2f0e9 !important; }
+    .header, section, main { color: #f2f0e9; }
+    .header { background: rgba(17,17,15,.96) !important; border-bottom: 1px solid #393528 !important; }
+    .product-card, .category-card, .faq-item, .search-box, .cart, .modal, .menu, .newsletter form input,
+    input, textarea, select { background-color: var(--panel) !important; color: #f2f0e9 !important; border-color: #494536 !important; }
+    .product-info, .category-content, .faq-answer { color: #f2f0e9 !important; }
+    p, .price, .trust-item { color: #c5c1b6; }
+    a, .kicker, .hero-kicker, .trust-icon, .tag, .category-content span, .faq-kicker { color: var(--gold) !important; }
+    h1 span, h2, h3 { color: #f2f0e9; }
+    .btn-red, .cart-button, .chip.active, .inquire, .icon-btn, .menu-btn {
+      background: var(--gold) !important; color: #17150e !important; border-color: var(--gold) !important;
+    }
+    .btn-light, .chip { background: #22221d !important; color: var(--gold-light) !important; border-color: #66572c !important; }
+    .culture-divider { border-color: #494536 !important; }
+    ::placeholder { color: #aaa79d !important; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#top"><img src="paman_ink_white.png" alt=""><b><span>PAMANA<em>.</em></span></b> </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#find">Shop</a></li>
+        <li><a href="#collection">Blades</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="search-toggle" type="button" aria-label="Search swords">⌕</button>
+        <button class="cart-button" id="cart-open" type="button" aria-label="Open shopping cart">Cart (<span id="cart-count">0</span>)</button>
+        <a class="btn btn-red btn-signup" href="#contact">Sign up</a>
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="payment-return" id="payment-return-message" role="status" hidden></div>
+
+  <main id="top">
+    <section class="hero hero-flush">
+      <div class="wrap hero-inner">
+        <h1>History.<br><span>Made sharp.</span></h1>
+        <p>Explore traditional swords from the Philippines and around the world.</p>
+        <div class="hero-actions">
+          <a class="btn btn-red" href="#collection">Shop the collection</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="find">
+      <div class="wrap">
+        <div class="section-title">
+          <div class="kicker">Find your blade</div>
+          <h2>Choose by tradition</h2>
+          <p>Explore distinctive forms from across the Philippines and the wider world.</p>
+        </div>
+        <div class="category-grid">
+          <a class="category-card" href="#collection" data-filter-link="filipino">
+            <img src="kampilan.jpg" alt="Filipino" loading="lazy">
+            <div class="category-content"><h3>Filipino swords</h3><p>Kampilan, barong and traditional Filipino blades.</p><span>Shop now →</span></div>
+          </a>
+          <a class="category-card" href="#collection" data-filter-link="japan">
+            <img src="katana backdrop.jpg" alt="Japanese sword collection" loading="lazy">
+            <div class="category-content"><h3>Japanese</h3><p>Katana, wakizashi and tachi forms.</p><span>Shop now →</span></div>
+          </a>
+          <a class="category-card" href="#collection" data-filter-link="europe" aria-label="Browse European swords">
+            <img src="longsword.jpg" alt="European longsword collection" loading="lazy">
+            <div class="category-content"><h3>European</h3><p>Longswords, broadswords and medieval blades.</p><span>Shop now →</span></div>
+          </a>
+          <a class="category-card" href="#collection" data-filter-link="southasia" aria-label="Browse Indian and Persian swords">
+            <img src="talwar.jpg" alt="Indian and Persian sword collection" loading="lazy">
+            <div class="category-content"><h3>India &amp; Persia</h3><p>Talwars, shamshirs and curved steel.</p><span>Shop now →</span></div>
+          </a>
+          <a class="category-card" href="#collection" data-filter-link="china" aria-label="Browse Chinese swords">
+            <img src="jian.jpg" alt="Chinese sword collection" loading="lazy">
+            <div class="category-content"><h3>China</h3><p>Jian, dao and classic forms.</p><span>Shop now →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="collection" id="collection">
+      <div class="wrap">
+        <div class="collection-head">
+          <div><div class="kicker">The swords everyone asks for</div><h2>Featured blades</h2></div>
+          <div class="filters" aria-label="Filter blades">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="filipino">Philippines</button>
+            <button class="chip" data-filter="long">Long</button>
+            <button class="chip" data-filter="japan">Japan</button>
+            <button class="chip" data-filter="europe">Europe</button>
+            <button class="chip" data-filter="southasia">India &amp; Persia</button>
+            <button class="chip" data-filter="china">China</button>
+          </div>
+        </div>
+        <div class="collection-tools">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="sword-search" type="search" placeholder="Search swords or cultures..." aria-label="Search swords or cultures"></label>
+          <span id="search-status" aria-live="polite"></span>
+        </div>
+        <div class="culture-sections" id="culture-sections"></div>
+        <div class="product-grid">
+          <div class="culture-divider" style="grid-column: 1 / -1;"><div class="kicker">Philippines</div><h3>Filipino swords</h3></div>
+          <article class="product-card" data-type="long" data-culture="filipino" data-name="Kampilan">
+            <div class="product-image"><img src="kampilan.jpg" alt="Kampilan" loading="lazy"><span class="tag">Moro / Lumad</span></div>
+            <div class="product-info"><h3>Kampilan</h3><p>A commanding two-handed war sword with a broad single-edged blade.</p><div class="product-foot"><span class="price">₱12,500</span><button class="inquire" data-inquire="Kampilan" aria-label="Inquire about Kampilan">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="short" data-culture="filipino" data-name="Barong">
+            <div class="product-image"><img src="barong.jpg" alt="Barong" loading="lazy"><span class="tag">Tausug</span></div>
+            <div class="product-info"><h3>Barong</h3><p>A heavy, leaf-shaped single-edged sword from the Sulu Archipelago.</p><div class="product-foot"><span class="price">₱3,800</span><button class="inquire" data-inquire="Barong" aria-label="Inquire about Barong">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="long" data-culture="filipino" data-name="Panabas">
+            <div class="product-image"><img src="panabas.jpg" alt="Panabas" loading="lazy"><span class="tag">Mindanao</span></div>
+            <div class="product-info"><h3>Panabas</h3><p>A wide, formidable chopping blade used in ceremonies and war.</p><div class="product-foot"><span class="price">₱8,500</span><button class="inquire" data-inquire="Panabas" aria-label="Inquire about Panabas">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="short" data-culture="filipino" data-name="Ginunting">
+            <div class="product-image"><img src="ginunting.jpg" alt="Ginunting" loading="lazy"><span class="tag">Philippine Army</span></div>
+            <div class="product-info"><h3>Ginunting</h3><p>A distinctive forward-heavy blade inspired by military traditions.</p><div class="product-foot"><span class="price">₱4,500</span><button class="inquire" data-inquire="Ginunting" aria-label="Inquire about Ginunting">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="short" data-culture="filipino" data-name="Talibong">
+            <div class="product-image"><img src="talibong.jpg" alt="Talibong" loading="lazy"><span class="tag">Visayas</span></div>
+            <div class="product-info"><h3>Talibong</h3><p>A tapered Visayan sword known for its elegant, forward-curving blade.</p><div class="product-foot"><span class="price">₱5,200</span><button class="inquire" data-inquire="Talibong" aria-label="Inquire about Talibong">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="short" data-culture="filipino" data-name="Sundang">
+            <div class="product-image"><img src="sundang.jpg" alt="Sundang" loading="lazy"><span class="tag">Visayas</span></div>
+            <div class="product-info"><h3>Sundang</h3><p>A practical utility blade reimagined as a striking display piece.</p><div class="product-foot"><span class="price">₱2,800</span><button class="inquire" data-inquire="Sundang" aria-label="Inquire about Sundang">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="short" data-culture="filipino" data-name="Pinuti">
+            <div class="product-image"><img src="pinuti.webp" alt="Pinuti" loading="lazy"><span class="tag">Visayas</span></div>
+            <div class="product-info"><h3>Pinuti</h3><p>A refined Visayan sword with a broad, powerful cutting profile.</p><div class="product-foot"><span class="price">₱3,500</span><button class="inquire" data-inquire="Pinuti" aria-label="Inquire about Pinuti">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="short" data-culture="filipino" data-name="Bolo">
+            <div class="product-image"><img src="bolo.webp" alt="Bolo" loading="lazy"><span class="tag">Philippines</span></div>
+            <div class="product-info"><h3>Bolo</h3><p>A versatile Filipino blade with a broad profile rooted in everyday craft.</p><div class="product-foot"><span class="price">₱1,500</span><button class="inquire" data-inquire="Bolo" aria-label="Add Bolo to cart">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="short" data-culture="filipino" data-name="Dahong Palay">
+            <div class="product-image"><img src="dahong palay.jpg" alt="Dahong Palay" loading="lazy"><span class="tag">Luzon</span></div>
+            <div class="product-info"><h3>Dahong Palay</h3><p>A leaf-shaped Filipino sword with a distinctive tapered blade.</p><div class="product-foot"><span class="price">₱6,500</span><button class="inquire" data-inquire="Dahong Palay" aria-label="Add Dahong Palay to cart">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="short" data-culture="filipino" data-name="Balisong">
+            <div class="product-image"><img src="balisong.jpg" alt="Balisong" loading="lazy"><span class="tag">Batangas</span></div>
+            <div class="product-info"><h3>Balisong</h3><p>A folding knife from Batangas known for its rotating handles.</p><div class="product-foot"><span class="price">₱2,500</span><button class="inquire" data-inquire="Balisong" aria-label="Add Balisong to cart">+</button></div></div>
+          </article>
+          <div class="culture-divider" style="grid-column: 1 / -1;"><div class="kicker">Around the world</div><h3>World swords</h3></div>
+          <article class="product-card" data-type="long" data-culture="japan" data-name="Katana">
+            <div class="product-image"><img src="katana.jpg" alt="Katana" loading="lazy"><span class="tag">Japan</span></div>
+            <div class="product-info"><h3>Katana</h3><p>A curved, two-handed Japanese sword made for collectors and trained practitioners.</p><div class="product-foot"><span class="price">₱18,500</span><button class="inquire" data-inquire="Katana" aria-label="Inquire about Katana">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="long" data-culture="japan" data-name="Wakizashi">
+            <div class="product-image"><img src="wakizashi.jpg" alt="Wakizashi" loading="lazy"><span class="tag">Japan</span></div>
+            <div class="product-info"><h3>Wakizashi</h3><p>A shorter Japanese companion blade with a powerful curved profile.</p><div class="product-foot"><span class="price">₱14,500</span><button class="inquire" data-inquire="Wakizashi" aria-label="Inquire about Wakizashi">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="long" data-culture="japan" data-name="Tachi">
+            <div class="product-image"><img src="tachi.jpg" alt="Tachi" loading="lazy"><span class="tag">Japan</span></div>
+            <div class="product-info"><h3>Tachi</h3><p>A traditional Japanese sword form associated with mounted samurai.</p><div class="product-foot"><span class="price">₱22,000</span><button class="inquire" data-inquire="Tachi" aria-label="Add Tachi to cart">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="short" data-culture="japan" data-name="Tanto">
+            <div class="product-image"><img src="tanto.jpg" alt="Tanto" loading="lazy"><span class="tag">Japan</span></div>
+            <div class="product-info"><h3>Tanto</h3><p>A compact Japanese blade traditionally worn as a companion knife.</p><div class="product-foot"><span class="price">₱7,500</span><button class="inquire" data-inquire="Tanto" aria-label="Add Tanto to cart">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="long" data-culture="europe" data-name="Medieval Longsword">
+            <div class="product-image"><img src="longsword.jpg" alt="Medieval Longsword" loading="lazy"><span class="tag">Europe</span></div>
+            <div class="product-info"><h3>Medieval Longsword</h3><p>A double-edged European blade with a straight profile and cruciform guard.</p><div class="product-foot"><span class="price">₱16,500</span><button class="inquire" data-inquire="Medieval Longsword" aria-label="Inquire about Medieval Longsword">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="long" data-culture="europe" data-name="Arming Sword">
+            <div class="product-image"><img src="arming.jpg" alt="Arming Sword" loading="lazy"><span class="tag">Europe</span></div>
+            <div class="product-info"><h3>Arming Sword</h3><p>A one-handed medieval European sword with a straight double-edged blade.</p><div class="product-foot"><span class="price">₱12,500</span><button class="inquire" data-inquire="Arming Sword" aria-label="Add Arming Sword to cart">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="long" data-culture="europe" data-name="Saber">
+            <div class="product-image"><img src="saber.jpg" alt="Saber" loading="lazy"><span class="tag">Europe</span></div>
+            <div class="product-info"><h3>Saber</h3><p>A curved, single-edged sword with a heritage across European cavalry.</p><div class="product-foot"><span class="price">₱15,500</span><button class="inquire" data-inquire="Saber" aria-label="Add Saber to cart">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="kris" data-culture="southasia" data-name="Talwar">
+            <div class="product-image"><img src="talwar.jpg" alt="Talwar" loading="lazy"><span class="tag">India</span></div>
+            <div class="product-info"><h3>Talwar</h3><p>A broad, deeply curved Indian sword with a characteristically sweeping blade.</p><div class="product-foot"><span class="price">₱14,000</span><button class="inquire" data-inquire="Talwar" aria-label="Inquire about Talwar">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="kris" data-culture="southasia" data-name="Shamshir">
+            <div class="product-image"><img src="shamshir.jpg" alt="Shamshir" loading="lazy"><span   class="tag">Persia</span></div>
+            <div class="product-info"><h3>Shamshir</h3><p>A deeply curved Persian sword known for a slim, sweeping blade.</p><div class="product-foot"><span class="price">₱13,500</span><button class="inquire" data-inquire="Shamshir" aria-label="Add Shamshir to cart">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="long" data-culture="china" data-name="Jian">
+            <div class="product-image"><img src="jian.jpg" alt="Jian" loading="lazy"><span class="tag">China</span></div>
+            <div class="product-info"><h3>Jian</h3><p>A straight, double-edged Chinese sword with a long cultural history.</p><div class="product-foot"><span class="price">₱12,000</span><button class="inquire" data-inquire="Jian" aria-label="Add Jian to cart">+</button></div></div>
+          </article>
+          <article class="product-card" data-type="long" data-culture="china" data-name="Dao">
+            <div class="product-image"><img src="dao.jpg" alt="Dao" loading="lazy"><span class="tag">China</span></div>
+            <div class="product-info"><h3>Dao</h3><p>A single-edged Chinese sword with a broad range of historical forms.</p><div class="product-foot"><span class="price">₱11,500</span><button class="inquire" data-inquire="Dao" aria-label="Add Dao to cart">+</button></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="wrap faq-grid">
+        <div><div class="faq-kicker">Good to know</div><h2>Frequently asked questions</h2></div>
+        <div>
+          <div class="faq-item open"><button type="button"><span>Are these real swords?</span><span class="plus">+</span></button><div class="faq-answer">Yes. Pamana offers real, fully usable swords made to the specifications confirmed for each piece. Always follow local laws and safe handling practices.</div></div>
+          <div class="faq-item"><button type="button"><span>Can I request a blade not listed?</span><span class="plus">+</span></button><div class="faq-answer">Yes. Send us a message with the name or image of the blade you are interested in and we will discuss available models, materials and construction.</div></div>
+          <div class="faq-item"><button type="button"><span>How do I place an order?</span><span class="plus">+</span></button><div class="faq-answer">Use the inquiry button or contact link. We will confirm availability, steel, dimensions, edge, price and delivery details with you directly.</div></div>
+          <div class="faq-item"><button type="button"><span>Do you ship internationally?</span><span class="plus">+</span></button><div class="faq-answer">International delivery may be available depending on destination and local blade ownership laws. Confirm restrictions with us before ordering.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter" id="contact">
+      <div class="wrap newsletter-grid">
+        <div><h2>Join the Pamana clan</h2><p>Be first to hear about new traditional swords from around the world.</p></div>
+        <form id="newsletter-form">
+          <input type="email" name="email" placeholder="Enter your email address" aria-label="Email address" required>
+          <button type="submit">Sign up</button>
+        </form>
+        <div class="signup-message" id="signup-message" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><a class="brand" href="#top"><img src="paman_ink_white.png" alt=""><span>PAMANA<em>.</em></span></a><p>Real traditional swords inspired by cultures across the world.</p></div>
+        <div><h3>Explore</h3><ul><li><a href="#collection">Collection</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+        <div><h3>Contact</h3><ul><li><a href="mailto:renzodagpin12@gmail.com">Email Pamana</a></li><li><a href="https://www.facebook.com/">Facebook / Messenger</a></li></ul></div>
+      </div>
+      <div class="copyright">© <span id="year"></span> Pamana. Real swords for responsible collectors.</div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="cart-modal" aria-hidden="true">
+    <section class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="cart-head"><h2 id="cart-title">Your cart</h2><button class="cart-close" id="cart-close" type="button" aria-label="Close cart">×</button></div>
+      <div class="cart-items" id="cart-items"></div>
+      <p class="cart-note">The listed price for each item is charged at checkout. Payment is handled securely by PayMongo.</p>
+      <form id="checkout-form">
+        <button class="btn btn-red cart-checkout" type="submit">Continue to secure checkout</button>
+      </form>
+      <p id="checkout-message" aria-live="polite">Payment is securely processed by PayMongo.</p>
+    </section>
+  </div>
+
+  <script src="Pamana.js" defer></script>
+</body>
+</html>

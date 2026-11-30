@@ -91,7 +91,7 @@ const menuButton=document.querySelector("#menu-btn");
         const title=document.createElement("strong");
         title.textContent=name;
         const note=document.createElement("small");
-        note.textContent="Price confirmed by seller";
+        note.textContent="Listed price charged at checkout";
         item.append(title,note);
         const controls=document.createElement("div");
         const decrease=document.createElement("button");
@@ -144,19 +144,36 @@ const menuButton=document.querySelector("#menu-btn");
     document.querySelector("#cart-close").addEventListener("click",closeCart);
     cartModal.addEventListener("click",event=>{if(event.target===cartModal) closeCart()});
     document.addEventListener("keydown",event=>{if(event.key==="Escape") closeCart()});
-    document.querySelector("#checkout-form").addEventListener("submit",event=>{
+    document.querySelector("#checkout-form").addEventListener("submit",async event=>{
       event.preventDefault();
       const message=document.querySelector("#checkout-message");
       if(cart.size===0){
-        message.textContent="Add at least one sword before requesting a quote.";
+        message.textContent="Add at least one item before checkout.";
         return;
       }
-      const formData=new FormData(event.currentTarget);
-      const lines=[...cart].map(([name,quantity])=>name+" × "+quantity).join("\n");
-      const subject=encodeURIComponent("Sword order and payment quote");
-      const body=encodeURIComponent("Hello Pamana,\n\nPlease send me a quote and secure payment options for:\n"+lines+"\n\nName: "+formData.get("name")+"\nEmail: "+formData.get("email"));
-      message.textContent="Opening your email app to send the quote request. No payment is collected on this page.";
-      window.location.href="mailto:renzodagpin12@gmail.com?subject="+subject+"&body="+body;
+      const submitButton=event.currentTarget.querySelector('button[type="submit"]');
+      submitButton.disabled=true;
+      message.textContent="Connecting to secure checkout…";
+      try{
+        const response=await fetch("/api/checkout-sessions",{
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({items:[...cart].map(([name,quantity])=>({name,quantity}))})
+        });
+        const result=await response.json();
+        if(!response.ok) throw new Error(result.error||"Unable to start checkout.");
+        const checkoutUrl=new URL(result.checkoutUrl);
+        if(checkoutUrl.protocol!=="https:"||checkoutUrl.hostname!=="checkout.paymongo.com"){
+          throw new Error("The payment provider returned an invalid checkout address.");
+        }
+        message.textContent="Redirecting to PayMongo…";
+        window.location.assign(checkoutUrl.href);
+      }catch(error){
+        message.textContent=error instanceof Error
+          ? error.message
+          : "Unable to connect to secure checkout. Please try again.";
+        submitButton.disabled=false;
+      }
     });
     document.querySelector("#newsletter-form").addEventListener("submit",event=>{
       event.preventDefault();
@@ -174,6 +191,18 @@ const menuButton=document.querySelector("#menu-btn");
       });
     });
     document.querySelector("#year").textContent=new Date().getFullYear();
+
+    const checkoutStatus=new URLSearchParams(window.location.search);
+    const paymentReturnMessage=document.querySelector("#payment-return-message");
+    if(checkoutStatus.get("checkout")==="returned"){
+      const reference=checkoutStatus.get("reference");
+      paymentReturnMessage.textContent="Returned from PayMongo. We still need to verify payment before confirming your order."
+        +(reference?" Reference: "+reference+".":"");
+      paymentReturnMessage.hidden=false;
+    }else if(checkoutStatus.get("checkout")==="cancelled"){
+      paymentReturnMessage.textContent="Checkout was cancelled or not completed. Check your PayMongo status before trying again.";
+      paymentReturnMessage.hidden=false;
+    }
 
     const sequence = ["h", "e", "s", "o", "y", "a", "m"];
 let position = 0;
