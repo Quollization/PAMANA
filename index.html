@@ -7,35 +7,8 @@
   <meta name="description" content="Real traditional swords and functional blade reproductions inspired by Filipino and world cultures.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="Pamana.css">
-  <style>
-    :root {
-      color-scheme: dark;
-      --gold: #d4af37;
-      --gold-light: #f0d675;
-      --dark: #11110f;
-      --panel: #1b1b18;
-      --muted: #aaa79d;
-    }
-    html, body { background: var(--dark) !important; color: #f2f0e9 !important; }
-    body { --accent: var(--gold); }
-    .announcement, .trust, .collection, .faq, .newsletter { background-color: #151512 !important; color: #f2f0e9 !important; }
-    .header, section, main { color: #f2f0e9; }
-    .header { background: rgba(17,17,15,.96) !important; border-bottom: 1px solid #393528 !important; }
-    .product-card, .category-card, .faq-item, .search-box, .cart, .modal, .menu, .newsletter form input,
-    input, textarea, select { background-color: var(--panel) !important; color: #f2f0e9 !important; border-color: #494536 !important; }
-    .product-info, .category-content, .faq-answer { color: #f2f0e9 !important; }
-    p, .price, .trust-item { color: #c5c1b6; }
-    a, .kicker, .hero-kicker, .trust-icon, .tag, .category-content span, .faq-kicker { color: var(--gold) !important; }
-    h1 span, h2, h3 { color: #f2f0e9; }
-    .btn-red, .cart-button, .chip.active, .inquire, .icon-btn, .menu-btn {
-      background: var(--gold) !important; color: #17150e !important; border-color: var(--gold) !important;
-    }
-    .btn-light, .chip { background: #22221d !important; color: var(--gold-light) !important; border-color: #66572c !important; }
-    .culture-divider { border-color: #494536 !important; }
-    ::placeholder { color: #aaa79d !important; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Pamana.css">
 </head>
 <body>
   <header class="header">
@@ -44,6 +17,7 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="#find">Shop</a></li>
         <li><a href="#collection">Blades</a></li>
+        <li><a href="#order-history" id="orders-open">My orders</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
       <div class="nav-actions">
@@ -60,13 +34,23 @@
   <main id="top">
     <section class="hero hero-flush">
       <div class="wrap hero-inner">
+        <span class="hero-kicker">Philippine &amp; world blade heritage</span>
         <h1>History.<br><span>Made sharp.</span></h1>
-        <p>Explore traditional swords from the Philippines and around the world.</p>
+        <p>Traditional swords from the Philippines and around the world, chosen for collectors who value the story behind the steel.</p>
         <div class="hero-actions">
           <a class="btn btn-red" href="#collection">Shop the collection</a>
+          <a class="btn btn-light" href="#find">Browse by tradition</a>
         </div>
       </div>
     </section>
+
+    <div class="trust" aria-label="Why shop with Pamana">
+      <div class="wrap trust-grid">
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">◆</span><div>21 regional forms<small>From Mindanao to Kyoto</small></div></div>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">✓</span><div>Secure checkout<small>Stripe sandbox testing only</small></div></div>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">✉</span><div>Direct support<small>Questions answered by email</small></div></div>
+      </div>
+    </div>
 
     <section id="find">
       <div class="wrap">
@@ -212,11 +196,11 @@
 
     <section class="faq" id="faq">
       <div class="wrap faq-grid">
-        <div><div class="faq-kicker">Good to know</div><h2>Frequently asked questions</h2></div>
+        <div><div class="faq-kicker">Good to know</div><h2>Frequently asked questions</h2><p class="faq-intro">Can't find what you need? <a href="mailto:renzodagpin12@gmail.com">Email us</a> and we'll get back to you.</p></div>
         <div>
           <div class="faq-item open"><button type="button"><span>Are these real swords?</span><span class="plus">+</span></button><div class="faq-answer">Yes. Pamana offers real, fully usable swords made to the specifications confirmed for each piece. Always follow local laws and safe handling practices.</div></div>
           <div class="faq-item"><button type="button"><span>Can I request a blade not listed?</span><span class="plus">+</span></button><div class="faq-answer">Yes. Send us a message with the name or image of the blade you are interested in and we will discuss available models, materials and construction.</div></div>
-          <div class="faq-item"><button type="button"><span>How do I place an order?</span><span class="plus">+</span></button><div class="faq-answer">Use the inquiry button or contact link. We will confirm availability, steel, dimensions, edge, price and delivery details with you directly.</div></div>
+          <div class="faq-item"><button type="button"><span>How do I place an order?</span><span class="plus">+</span></button><div class="faq-answer">Add the blades you want to your cart and continue to Stripe Checkout. Checkout is currently in sandbox test mode; live payments are not enabled. Available payment methods depend on Stripe account approval and regional availability. For custom specifications, email us and we will confirm availability, steel, dimensions, edge, price and delivery details with you directly.</div></div>
           <div class="faq-item"><button type="button"><span>Do you ship internationally?</span><span class="plus">+</span></button><div class="faq-answer">International delivery may be available depending on destination and local blade ownership laws. Confirm restrictions with us before ordering.</div></div>
         </div>
       </div>
@@ -224,7 +208,7 @@
 
     <section class="newsletter" id="contact">
       <div class="wrap newsletter-grid">
-        <div><h2>Join the Pamana clan</h2><p>Be first to hear about new traditional swords from around the world.</p></div>
+        <div><div class="kicker">Newsletter</div><h2>Join the Pamana clan</h2><p>Be first to hear about new traditional swords from around the world.</p></div>
         <form id="newsletter-form">
           <input type="email" name="email" placeholder="Enter your email address" aria-label="Email address" required>
           <button type="submit">Sign up</button>
@@ -241,7 +225,7 @@
         <div><h3>Explore</h3><ul><li><a href="#collection">Collection</a></li><li><a href="#faq">FAQ</a></li></ul></div>
         <div><h3>Contact</h3><ul><li><a href="mailto:renzodagpin12@gmail.com">Email Pamana</a></li><li><a href="https://www.facebook.com/">Facebook / Messenger</a></li></ul></div>
       </div>
-      <div class="copyright">© <span id="year"></span> Pamana. Real swords for responsible collectors.</div>
+      <div class="copyright"><span>© <span id="year"></span> Pamana. All rights reserved.</span><span>Real swords for responsible collectors.</span></div>
     </div>
   </footer>
 
@@ -249,11 +233,18 @@
     <section class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
       <div class="cart-head"><h2 id="cart-title">Your cart</h2><button class="cart-close" id="cart-close" type="button" aria-label="Close cart">×</button></div>
       <div class="cart-items" id="cart-items"></div>
-      <p class="cart-note">The listed price for each item is charged at checkout. Payment is handled securely by PayMongo.</p>
+      <div class="cart-summary"><span>Subtotal</span><strong id="cart-subtotal">₱0</strong><small>Shipping is calculated and shown by Stripe Checkout.</small></div>
+      <p class="cart-note">Sandbox testing only: enter your contact and delivery details in Stripe Checkout. Live payments are not enabled.</p>
       <form id="checkout-form">
         <button class="btn btn-red cart-checkout" type="submit">Continue to secure checkout</button>
       </form>
-      <p id="checkout-message" aria-live="polite">Payment is securely processed by PayMongo.</p>
+      <p id="checkout-message" aria-live="polite">Stripe sandbox checkout does not charge real money.</p>
+      <p class="storage-message" id="storage-message" role="status"></p>
+      <section class="order-history" id="order-history" aria-labelledby="orders-title">
+        <div class="cart-head"><h3 id="orders-title">Your orders</h3></div>
+        <div id="order-history-items" aria-live="polite"></div>
+        <p class="order-history-note">Order history is saved only in this browser and is not an order fulfillment record.</p>
+      </section>
     </section>
   </div>
 

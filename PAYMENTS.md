@@ -1,30 +1,41 @@
-# PayMongo checkout setup
+# Pamana payments
 
-The site uses PayMongo Hosted Checkout. Payment details and the secret API key stay on the server; the browser receives only PayMongo's hosted checkout URL.
+The cart uses Stripe Checkout in sandbox mode only. The server builds each Checkout Session from its own product catalogue and prices; it does not trust prices sent by the browser. The browser redirects to Stripe-hosted checkout and verifies the returned session status with the server.
 
-## Before accepting live payments
+The shopping cart is saved in the current browser. Stripe Checkout collects customer contact and shipping details; Pamana does not store those details. Order history is also kept only in the current browser and each saved payment status is rechecked with Stripe. This is a single-store checkout, not a seller marketplace: there are no customer accounts, cross-device history, shipping-rate calculations, or automated fulfillment.
 
-1. Create and verify a PayMongo account, then confirm with PayMongo that your sword products are eligible for processing.
-2. Activate the payment methods you intend to offer in the PayMongo Dashboard. PayMongo uses `gcash` for GCash, `paymaya` for Maya, `grab_pay` for GrabPay, `shopeepay` for ShopeePay, `qrph` for QR Ph, and `card` for cards. Availability depends on account approval.
-3. Use a test secret key first. Do not put secret keys in `Pamana.js`, HTML, or any publicly served file.
+## Important eligibility limits
 
-## Run locally
+Do not use a live Stripe key with this integration. The current server explicitly rejects live keys.
 
-In PowerShell, set the test key and start the Node server from this folder:
+- Stripe's [global availability list](https://stripe.com/global) does not currently list the Philippines as a supported merchant country. A sandbox account does not make a Philippines-based business eligible to accept live payments.
+- Stripe classifies swords that are not replicas as a restricted business with limited availability and requires contacting Stripe Sales. Obtain Stripe's approval and confirm the seller's supported-country eligibility before considering a live integration.
+- Stripe payment methods, PHP presentment, shipping destinations, and shipping charges depend on the approved merchant account and its configuration. This starter does not calculate shipping costs or automate order fulfillment.
+
+## Sandbox setup
+
+Use the Pamana sandbox selected during Stripe CLI authorization. CLI browser authorization does not configure the Node server. Create a restricted API key in the sandbox with only the permissions needed for Checkout Sessions (recommended), then set it in the same PowerShell window where you start the server:
 
 ```powershell
-$env:PAYMONGO_SECRET_KEY = "sk_test_your_key"
-$env:PAYMONGO_PAYMENT_METHODS = "qrph,gcash,paymaya"
+$env:STRIPE_SECRET_KEY = "rk_test_your_restricted_sandbox_key"
+$env:STRIPE_WEBHOOK_SECRET = "whsec_your_webhook_signing_secret"
+$env:STRIPE_SHIPPING_COUNTRIES = "PH"
 $env:SITE_URL = "http://localhost:8000"
-node server.mjs
+$env:PORT = "8000"
+npm install
+npm start
 ```
 
-Open `http://localhost:8000`. Change `PAYMONGO_PAYMENT_METHODS` to include only methods that are active on your account. The default is `qrph`.
+Never paste API keys into chat or commit them to source control. The server accepts sandbox `rk_test_` or `sk_test_` keys and rejects live keys. Restart the server after setting environment variables. `STRIPE_WEBHOOK_SECRET` is required for webhook delivery; the checkout-session creation route only needs `STRIPE_SECRET_KEY`.
 
-The server calculates prices from its own product list rather than trusting prices sent by the browser. Product prices must be kept in sync with the amounts shown on the site.
+The default shipping-address country is `PH`; change `STRIPE_SHIPPING_COUNTRIES` to a comma-separated list of ISO country codes only after confirming the destinations you can serve. Checkout collects the shipping address and customer contact details on Stripe's hosted page. Checkout payment methods are controlled by Stripe account settings and availability, rather than a hard-coded list.
 
-## Production
+For local webhook testing, run `stripe listen --forward-to localhost:8000/api/stripe/webhook` in another terminal and set `STRIPE_WEBHOOK_SECRET` to the signing secret printed by the CLI. The webhook endpoint verifies Stripe's signature. Checkout return pages also retrieve the session from Stripe before displaying a paid status.
 
-Deploy `server.mjs` to a Node.js host with HTTPS and configure `PAYMONGO_SECRET_KEY`, `PAYMONGO_PAYMENT_METHODS`, `SITE_URL`, and `PORT` as server environment variables. Do not use Python's static file server or VS Code Live Server for checkout; neither can handle the secure payment endpoint.
+## Invoices
 
-This starter creates hosted checkout sessions but does not yet record orders or process PayMongo webhooks. Verify payments in the PayMongo Dashboard before fulfilling orders. Add a persistent order store and a signature-verified webhook handler before automating fulfillment or treating the return redirect as proof of payment.
+For the currently requested manual invoices, use Stripe Dashboard invoicing: create or select the customer, add the product and amount, choose payment terms, and send the invoice. Customers pay through Stripe's hosted invoice page. Set up Pamana branding and invoice reminders in the Dashboard. No invoice API endpoint is included in this starter.
+
+## Verification and fulfillment
+
+Run `npm test` for the focused server tests. Browser-local order history is not a durable order system and is not shared across devices. This starter does not fulfill orders automatically; verify paid sessions and webhook events in the Stripe Dashboard before fulfilling any sandbox test order. Add durable order storage, shipping-price calculation, and an approved live account before using payments in production.
